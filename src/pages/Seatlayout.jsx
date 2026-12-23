@@ -106,10 +106,10 @@ const location = useLocation();
           </div>
           </div>
           </div>
-                 <div className="flex items-center justify-center mt-14">
+        <div className="flex items-center justify-center mt-14">
           <button
             onClick={() =>
-              navigate(`/mybookings/${movie?.id}`, {
+              navigate(`/payment/${movie?.id || movieId}`, {
                 state: {
                   movie,
                   theatre,
@@ -126,7 +126,7 @@ const location = useLocation();
             `}
             disabled={selectedSeats.length === 0}
           >
-            Proceed to checkout <span className="flex items-center"><ArrowRight strokeWidth={2.5} className="w-4 h-4" /></span>
+            Proceed to payment <span className="flex items-center"><ArrowRight strokeWidth={2.5} className="w-4 h-4" /></span>
           </button>
         </div>
     </div>

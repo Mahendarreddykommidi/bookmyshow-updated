@@ -4,21 +4,17 @@ import './index.css'
 import App from './App.jsx'
 import { BrowserRouter } from 'react-router-dom'
 import { AppProvider } from './context/Appcontext.jsx'
+import { AuthProvider } from './context/AuthContext.jsx'
 
 
 createRoot(document.getElementById('root')).render(
-  <AppProvider>
-      <BrowserRouter>
-    <StrictMode>
-    <App />
+  <StrictMode>
+    <AuthProvider>
+      <AppProvider>
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
+      </AppProvider>
+    </AuthProvider>
   </StrictMode>,
-  
-  </BrowserRouter>
-
-
-
-  </AppProvider>
-
-
-
 )

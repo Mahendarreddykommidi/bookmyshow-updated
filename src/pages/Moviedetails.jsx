@@ -1,21 +1,65 @@
-import React, { useContext } from "react";
-import { useParams } from "react-router-dom";
+import React, { useContext, useEffect, useState } from "react";
+import { useLocation, useParams } from "react-router-dom";
 import { AppContext } from "../context/Appcontext";
 import Moviecard from "../components/Moviecard";
+import { hasTmdbCredentials, tmdbApi } from "../utils/api";
 
 const Moviedetails = () => {
   const { id } = useParams();
+  const location = useLocation();
   const {
     popular = [],
     nowPlaying = [],
     upcoming = [],
   } = useContext(AppContext);
 
-  // Find the movie by id (id from params is a string, movie.id is a number)
-  const movie =
+  // Find the movie from context or navigation state (for search results)
+  const contextMovie =
     popular.find((m) => String(m.id) === id) ||
     nowPlaying.find((m) => String(m.id) === id) ||
-    upcoming.find((m) => String(m.id) === id);
+    upcoming.find((m) => String(m.id) === id) ||
+    (String(location.state?.movie?.id) === id ? location.state.movie : null);
+
+  const [fetchedMovie, setFetchedMovie] = useState(null);
+  const [loadingMovie, setLoadingMovie] = useState(false);
+
+  useEffect(() => {
+    if (contextMovie || !id || !hasTmdbCredentials) {
+      setFetchedMovie(null);
+      setLoadingMovie(false);
+      return;
+    }
+
+    let cancelled = false;
+    const loadMovie = async () => {
+      try {
+        setLoadingMovie(true);
+        const res = await tmdbApi.get(`/movie/${id}`, {
+          params: { language: "en-US" },
+        });
+        if (!cancelled) setFetchedMovie(res.data);
+      } catch {
+        if (!cancelled) setFetchedMovie(null);
+      } finally {
+        if (!cancelled) setLoadingMovie(false);
+      }
+    };
+    loadMovie();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [contextMovie, id]);
+
+  const movie = contextMovie || fetchedMovie;
+
+  if (loadingMovie) {
+    return (
+      <div className="min-h-[60vh] flex items-center justify-center bg-[#090A0F] text-base text-zinc-400">
+        Loading movie details...
+      </div>
+    );
+  }
 
   if (!movie) {
     return (
