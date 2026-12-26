@@ -5,6 +5,7 @@ import App from './App.jsx'
 import { BrowserRouter } from 'react-router-dom'
 import { AppProvider } from './context/Appcontext.jsx'
 import { AuthProvider } from './context/AuthContext.jsx'
+import { Analytics } from "@vercel/analytics/react"
 
 
 createRoot(document.getElementById('root')).render(
