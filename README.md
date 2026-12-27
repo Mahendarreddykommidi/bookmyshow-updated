@@ -1,12 +1,25 @@
-# React + Vite
+# BookMyShow
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## TMDB configuration
 
-Currently, two official plugins are available:
+The app requires a TMDB read access token or API key to load movie data.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+For local development, copy `.env.example` to `.env.local`, replace the
+placeholder with a TMDB credential, and restart the Vite server:
 
-## Expanding the ESLint configuration
+```env
+VITE_TMDB_ACCESS_TOKEN=your_tmdb_read_access_token
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Alternatively, use an API key:
+
+```env
+VITE_TMDB_API_KEY=your_tmdb_api_key
+```
+
+For Vercel deployments, add either variable under **Project Settings →
+Environment Variables**, then trigger a new deployment. Vite embeds `VITE_`
+variables into the client bundle during the build, so changing a variable
+without rebuilding will not update an existing deployment. These values are
+visible to users of the client app; do not use credentials that must remain
+private.

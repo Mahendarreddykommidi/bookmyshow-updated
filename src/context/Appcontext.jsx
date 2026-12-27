@@ -12,11 +12,17 @@ export const AppProvider = ({ children }) => {
 
   useEffect(() => {
     const fetchAll = async () => {
+      setLoading(true);
+      setError(null);
+      if (!hasTmdbCredentials) {
+        setError(
+          "TMDB credentials are not configured. Set VITE_TMDB_ACCESS_TOKEN or VITE_TMDB_API_KEY in your environment and rebuild the app."
+        );
+        setLoading(false);
+        return;
+      }
+
       try {
-        setLoading(true);
-        if (!hasTmdbCredentials) {
-          throw new Error("TMDB credentials are not configured.");
-        }
         const params = { language: "en-US", page: 1 };
         const [popularRes, nowPlayingRes, upcomingRes] = await Promise.all([
           tmdbApi.get("/movie/popular", { params }),
@@ -28,7 +34,7 @@ export const AppProvider = ({ children }) => {
         setUpcoming(upcomingRes.data.results);
       } catch (err) {
         console.error(err);
-        setError("Failed to fetch movies.");
+        setError("Failed to fetch movies. Please try again later.");
       } finally {
         setLoading(false);
       }
