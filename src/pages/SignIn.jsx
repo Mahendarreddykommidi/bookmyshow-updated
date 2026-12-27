@@ -145,16 +145,16 @@ const SignIn = ({ initialMode = "signin" }) => {
       {/* Ambient cinematic background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 left-1/4 w-[28rem] h-[28rem] rounded-full bg-rose-600/15 blur-[120px]"
+        className="pointer-events-none absolute -top-32 left-1/4 w-md h-112 rounded-full bg-rose-600/15 blur-[120px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 right-1/4 w-[24rem] h-[24rem] rounded-full bg-amber-500/10 blur-[120px]"
+        className="pointer-events-none absolute -bottom-32 right-1/4 w-96 h-96 rounded-full bg-amber-500/10 blur-[120px]"
       />
 
-      <div className="relative w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden border border-white/[0.09] bg-[#10121A]/95 shadow-2xl shadow-black/60 backdrop-blur-xl">
+      <div className="relative w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden border border-white/9 bg-[#10121A]/95 shadow-2xl shadow-black/60 backdrop-blur-xl">
         {/* Left branding panel */}
-        <div className="hidden lg:flex lg:col-span-5 flex-col justify-between p-10 bg-gradient-to-br from-rose-950/55 via-[#131622] to-[#0B0D14] border-r border-white/[0.07]">
+        <div className="hidden lg:flex lg:col-span-5 flex-col justify-between p-10 bg-linear-to-br from-rose-950/55 via-[#131622] to-[#0B0D14] border-r border-white/[0.07]">
           <div>
             <Link to="/" className="inline-flex items-center gap-2">
               <img
@@ -222,7 +222,7 @@ const SignIn = ({ initialMode = "signin" }) => {
           </div>
 
           {/* Mode tabs */}
-          <div className="grid grid-cols-2 p-1 rounded-xl bg-white/[0.04] border border-white/[0.07] mb-6">
+          <div className="grid grid-cols-2 p-1 rounded-xl bg-white/4 border border-white/[0.07] mb-6">
             <button
               type="button"
               onClick={() => switchMode("signin")}
@@ -355,7 +355,7 @@ const SignIn = ({ initialMode = "signin" }) => {
                       <div
                         key={level}
                         className={`h-1 flex-1 rounded-full transition-colors duration-200 ${
-                          strength.score >= level ? strength.color : "bg-white/[0.08]"
+                          strength.score >= level ? strength.color : "bg-white/8"
                         }`}
                       />
                     ))}
@@ -415,7 +415,7 @@ const SignIn = ({ initialMode = "signin" }) => {
                   type="checkbox"
                   checked={remember}
                   onChange={(e) => setRemember(e.target.checked)}
-                  className="h-4 w-4 rounded border-white/20 bg-white/[0.06] accent-rose-600 cursor-pointer"
+                  className="h-4 w-4 rounded border-white/20 bg-white/6 accent-rose-600 cursor-pointer"
                 />
                 Keep me signed in
               </label>

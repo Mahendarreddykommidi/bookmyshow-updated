@@ -90,7 +90,7 @@ const location = useLocation();
         </div>
        
        
-        <p className="w-full max-w-xl mx-auto text-center text-xs tracking-[0.35em] text-zinc-400 py-3 border-t-2 border-rose-500/70 rounded-t-[50%] bg-gradient-to-b from-rose-500/10 to-transparent mb-4">SCREEN SIDE</p>
+        <p className="w-full max-w-xl mx-auto text-center text-xs tracking-[0.35em] text-zinc-400 py-3 border-t-2 border-rose-500/70 rounded-t-[50%] bg-linear-to-b from-rose-500/10 to-transparent mb-4">SCREEN SIDE</p>
 
         <div className="flex flex-col items-center mt-6 text-xs text-zinc-300 px-2 sm:px-6 md:px-12 overflow-x-auto">
           <div className="grid grid-cols-1 gap-2 mb-8">{groupRows[0]?.map((row) => renderseats(row))}
@@ -121,7 +121,7 @@ const location = useLocation();
             }
             className={`flex items-center gap-2.5 px-8 py-3.5 text-sm font-medium rounded-xl transition-all duration-200
               ${selectedSeats.length === 0
-                ? "bg-zinc-800 text-zinc-500 border border-white/[0.06] cursor-not-allowed"
+                ? "bg-zinc-800 text-zinc-500 border border-white/6 cursor-not-allowed"
                 : "bg-rose-600 text-white hover:bg-rose-500 shadow-lg shadow-rose-950/50 cursor-pointer"}
             `}
             disabled={selectedSeats.length === 0}
